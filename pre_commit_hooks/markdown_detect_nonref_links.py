@@ -24,17 +24,17 @@ def main(argv: Sequence[str] | None = None) -> int:
             md = f_handle.readlines()
 
         for line_no, line in enumerate(md, start=1):
-            search = re.search(r'\[.*\]\((?!mailto\:).*\)', line)
-            if search:
-                start_c, end_c = search.span()
-                if end_c - start_c > 40:
-                    end_c = start_c + 40
+            for link in re.finditer(r'\[.*?\]\((.*?)\)', line):
+                destination = link.group(1).lstrip().removeprefix('<')
+                if destination.startswith(('#', 'mailto:')):
+                    continue
                 print(
                     f'  - Non-ref link on line {line_no}: '
-                    f'{line[start_c:end_c]}...',
+                    f'{link.group(0)[:40]}...',
                     file=sys.stderr,
                 )
                 ret_val = 1
+                break
 
     return ret_val
 

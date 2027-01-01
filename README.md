@@ -6,7 +6,7 @@ Heavily opinionated [pre-commit][precommit] hooks I deem useful.
 **Hooks**
 | Hook ID | Description |
 | ---- | ---- |
-|`markdown-detect-nonref-links`|Detects non-ref [links][mdlinks] in Markdown|
+|`markdown-detect-nonref-links`|Detects non-ref [links][mdlinks] in Markdown, except same-page anchors and `mailto:` links|
 |`rego-unsafe-boolean-comparison`|Detects unsafe boolean [comparison][regobool] in Rego. For fix, see [harness/][safebool]|
 |`dockerfile-multiline-cmds`|Detects suboptimal use of multiline commands in Dockerfiles|
 |`prevent-push-to-default-branch`|Prevent pushing to the default branch. Requires `pre-commit install -t pre-push` to install.|
